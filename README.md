@@ -9,6 +9,11 @@ This is the Tuxing Linux distribution's manual
 
 -Busybox-based rootfs
 
+-Uses Fluxbox(with Dracula Theme optimized)
+
+-Includes Tiny C Compiler
+
+ 
 -Designed for low-end hardware
 
 -QEMU testable
@@ -20,18 +25,16 @@ and still being a leading-edge distro, providing a good user-experience and supp
 old computers as new and powerful computers;
 
 *How light is it?: I did a lot of tests in QEMU and in this version without a graphical Interface, 
-it consumes 20-25 mb ram(with 70mb allocated);
+it consumes 45-75 mb ram(on free -m command);
 
 *What LIBC it uses?: The Tuxing Linux distro uses the musl libc, 
 which provides good performance at low-end devices;
 
 *How did you mount the rootfs: I constructed the rootfs with busybox binaries compiled static, it's a
 lightweight choice and can run all binaries in just one.(OBS: It runs ASH instead of BASH);
+r.
 
-*Will you update this distro?and how it will be?:Yes, I will update this distro as soon as I can, and 
-i will put a graphical lightweight interface(like some WM or DE) with a X server.
-
-*Why can't you resolve all now?: To clarify I  am  a 14/15 years old boy that has a busy schedule
+*Why can't you resolve all now?: To clarify I  am  a 15/16 years old boy that has a busy schedule
 (like school, this distro, music and other things). I'm making this distro because I really like
 linux and the idea of making something open-source that anyone could use.
 
@@ -44,9 +47,9 @@ linux and the idea of making something open-source that anyone could use.
 
 *We have new members!
 
-*I'm working to make fluxbox functional for the distro
+Now the system contains MESA3D with softpipe suport!
 
-*I'm creating my own package-manager(FSPM) for the distro
+Now it runs in an img file and initramfs.cpio.zst
 
 
 
@@ -89,7 +92,7 @@ sudo pacman -S base-devel elfutils ncurses cpio gzip
 -QEMU(if you want to test this virtually): 
 Fedora/RedHat: sudo dnf install qemu-system-x86
 
-Ubuntu/Debian: sudo apt install qemu-system-x86
+Ubuntu/Debian: sudo apt install qemu-system-x86 qemu-gui-x86
 
 Arch: sudo pacman -S qemu-system-x86
 
@@ -101,12 +104,12 @@ Arch: sudo pacman -S qemu-system-x86
 You have to go to the folder that you downloaded all(like: distro-downloads) and extract the kernel image:
 
 cd /home/linux/distro-downloads
-tar -xf linux-6.19.5.tar.xz  
+tar -xf linux-7.3.5.tar.xz  
 
 After this you copy my .config:
 
-cp .config linux-6.19.5/
-cd linux-6.19.5
+cp .config linux-7.3.5/
+cd linux 7.3.5
 
 Now you compile the kernel:
 
@@ -118,15 +121,11 @@ cd /home/linux/distro-downloads
 
 And run this command in terminal:
 
-qemu-system-x86_64  -kernel /home/linux/distro-downloads/linux-6.19.5/arch/x86_64/boot/bzImage  -initrd ~/distro-downloads/initramfs.cpio.gz  -append "console=tty0  init=/init" 
+qemu-system-x86_64 -m 2500M -drive file=~/yourdirectory/imagem.img,format=raw -kernel ~/yourdirectory/bzImage -append "root=/dev/sda rw
 
 Congratulations! Now you are testing the Tuxing Linux distro
 
 (Optional):
-
-If you want to extract and get my rootfs you just need to extract the initramfs.cpio.gz using this command:
-
-gunzip -c /home/linux/distro-downloads/initramfs.cpio.gz | cpio -idmv
 
 So this was some steps to you build my system using the files that i have provided in GitHub to get the same result in less time
 but if you want to do it more manual just following the steps that i did to make my rootfs you can:
